@@ -1,0 +1,2237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rohit Shrivastava — Senior Associate | RPA, GenAI &amp; Power Platform Developer</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020305;
+      --bg-elevated: #06080c;
+      --surface: rgba(10, 15, 24, 0.7);
+      --surface-hover: rgba(15, 23, 36, 0.85);
+      --border: rgba(0, 191, 255, 0.12);
+      --border-strong: rgba(0, 191, 255, 0.3);
+      --ink: #f8fafc;
+      --ink-secondary: #94a3b8;
+      --muted: #475569;
+      --accent: #00bfff; /* Cyan/Blue accents matching the hex image theme */
+      --accent-soft: rgba(0, 191, 255, 0.05);
+      --accent-border: rgba(0, 191, 255, 0.2);
+      --accent-hover: #38bdf8;
+      --accent-glow: 0 0 15px rgba(0, 191, 255, 0.25);
+      --accent-glow-strong: 0 0 30px rgba(0, 191, 255, 0.5);
+      --radius-xl: 20px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1120px;
+      --nav-h: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 40px);
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Cyber scanlines / Interactive Hexagon Background Canvas */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .bg-scanline {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 191, 255, 0.015) 50%,
+        rgba(0, 191, 255, 0.015)
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Glowing Orbs in Background */
+    .glowing-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 191, 255, 0.06) 0%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 1;
+      animation: drift 15s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      top: -100px;
+      right: -100px;
+    }
+
+    .orb-2 {
+      width: 600px;
+      height: 600px;
+      top: 40%;
+      left: -200px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      right: -50px;
+      animation-delay: -10s;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      50% { transform: translateY(20px) scale(1.03) rotate(90deg); }
+      100% { transform: translateY(-20px) scale(0.97) rotate(180deg); }
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(2, 3, 5, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(2, 3, 5, 0.9);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .brand-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.7rem;
+      color: var(--accent);
+      box-shadow: var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a svg {
+      opacity: 0.5;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .nav-links a:hover svg {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #011d2b;
+      box-shadow: var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: var(--accent-glow-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(10, 15, 24, 0.4);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.82rem;
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      padding: 110px 0;
+      border-bottom: 1px solid var(--border);
+      z-index: 5;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: "//";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 150px 0 110px;
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - var(--nav-h));
+    }
+
+    .hero-content {
+      position: relative;
+    }
+
+    .system-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      box-shadow: var(--accent-glow);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulseGlow 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--ink) 30%, #839bb8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      max-width: 840px;
+      line-height: 1.35;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+      max-width: 700px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-metadata {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 32px;
+    }
+
+    .hero-metadata-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-metadata-item svg {
+      color: var(--accent);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      position: relative;
+    }
+
+    /* Custom Tooltip Styling */
+    .tag::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: #0b0f14;
+      border: 1px solid var(--accent-border);
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-family: var(--font);
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      white-space: normal;
+      width: max-content;
+      max-width: 250px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--accent-glow);
+      z-index: 100;
+      line-height: 1.4;
+    }
+
+    .tag::before {
+      content: "";
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--accent-border) transparent transparent;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+    }
+
+    .tag:hover::after,
+    .tag:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      color: var(--ink);
+    }
+
+    .tag:hover::before,
+    .tag:focus-visible::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tag:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--accent-glow);
+    }
+
+    /* About Section */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .about-text p {
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-left: 2px solid var(--border);
+      padding-left: 36px;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 20px;
+      background: rgba(16, 24, 40, 0.3);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .highlight-item:hover {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
+    }
+
+    .highlight-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlight-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--accent-glow);
+      transform: translateY(-4px);
+    }
+
+    .skill-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill-icon-wrapper {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      background: rgba(3, 4, 6, 0.4);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+      transform: scale(1.03);
+    }
+
+    /* Experience Timeline & Expandable Sections */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent-border);
+      transform: translateX(6px);
+      box-shadow: var(--accent-glow);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -49px;
+      top: 40px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      box-shadow: var(--accent-glow-strong);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-role-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .timeline-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 24, 40, 0.4);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .timeline-role {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .timeline-company {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-left: 52px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-details {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    .timeline-details.open {
+      max-height: 800px; /* Tall enough to fully containerized content */
+      opacity: 1;
+    }
+
+    .timeline-bullets {
+      margin-left: 52px;
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .timeline-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .timeline-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-left: 52px;
+      margin-top: 16px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      transition: all 0.25s ease;
+      box-shadow: var(--accent-glow);
+    }
+
+    .timeline-toggle-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .timeline-toggle-btn svg {
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-toggle-btn.active svg {
+      transform: rotate(180deg);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-6px);
+      box-shadow: var(--accent-glow-strong);
+    }
+
+    .project-thumb {
+      height: 200px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: brightness(0.8) contrast(1.05);
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.08);
+      filter: brightness(1) contrast(1.05);
+    }
+
+    .project-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(3, 4, 6, 0.95) 100%);
+    }
+
+    .project-thumb-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(3, 4, 6, 0.85);
+      border: 1px solid var(--accent-border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      z-index: 3;
+    }
+
+    .project-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .project-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      background: rgba(16, 24, 40, 0.4);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      align-self: flex-start;
+      transition: all 0.25s ease;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+      transform: translateX(4px);
+    }
+
+    /* Certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .cert-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .cert-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--accent-glow);
+    }
+
+    .cert-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cert-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .cert-issuer {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Education Block */
+    .education-section {
+      margin-top: 56px;
+    }
+
+    .education-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .education-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--accent-glow);
+    }
+
+    .education-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .education-content h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .education-content p {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Contact Block */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 45px rgba(0,0,0,0.4);
+    }
+
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      bottom: -150px;
+      right: -150px;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-copy h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-copy p {
+      color: var(--ink-secondary);
+      max-width: 600px;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      background: #020305;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Modal dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 6, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      background: #0b0f14;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      width: 100%;
+      padding: 40px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .modal-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-subtitle {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .modal-close {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
+    }
+
+    .modal-body p {
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .modal-section-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Scroll Animations classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #16221f;
+      border: 2px solid var(--bg);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    @media (max-width: 820px) {
+      .about-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px;
+      }
+      .about-highlights {
+        border-left: none;
+        border-top: 2px solid var(--border);
+        padding-left: 0;
+        padding-top: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border-strong);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px;
+        align-items: flex-start;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .nav-links.open {
+        display: flex;
+        animation: slideDown 0.3s ease forwards;
+      }
+      @keyframes slideDown {
+        from { transform: translateY(-10px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .timeline {
+        padding-left: 24px;
+      }
+      .timeline-item::before {
+        left: -33px;
+      }
+      .timeline-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .timeline-company,
+      .timeline-bullets,
+      .timeline-toggle-btn {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="bg-overlay" id="cyberCanvas"></canvas>
+  <div class="bg-scanline"></div>
+  <div class="glowing-orb orb-1"></div>
+  <div class="glowing-orb orb-2"></div>
+  <div class="glowing-orb orb-3"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Rohit Shrivastava Portfolio">
+        <span class="brand-circle">RS</span>
+        <span>Rohit Shrivastava</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#about">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              About
+            </a>
+          </li>
+          <li>
+            <a href="#skills">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              Skills
+            </a>
+          </li>
+          <li>
+            <a href="#experience">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              Experience
+            </a>
+          </li>
+          <li>
+            <a href="#projects">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              Projects
+            </a>
+          </li>
+          <li>
+            <a href="#certifications">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Credentials
+            </a>
+          </li>
+          <li>
+            <a href="#contact">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="navResumeBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Resume
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content reveal visible">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>SYSTEMS OPERATIONAL // WORKFORCE ONLINE</span>
+        </div>
+        <h1 class="hero-name">Rohit Shrivastava</h1>
+        <p class="hero-headline">Building Intelligent Automation for a Smarter Future.</p>
+        <p class="hero-desc">
+          Senior Associate at Bosch Global Software Technologies (BGSW) specializing in Robotic Process Automation (RPA), Power Platform, API Integrations, and enterprise GenAI initiatives.
+        </p>
+        <div class="hero-metadata">
+          <div class="hero-metadata-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>rohitsrivastava020@gmail.com</span>
+          </div>
+          <div class="hero-metadata-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>+91-8115624114</span>
+          </div>
+          <div class="hero-metadata-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Bangalore, India</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <button type="button" class="btn btn-secondary" id="heroResumeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download Resume
+          </button>
+        </div>
+        <div class="tech-tags" aria-label="Core technologies">
+          <span class="tag" tabindex="0" data-tooltip="Enterprise cloud-native RPA platform (A360) used to design, build, and deploy resilient unattended and attended bots.">Automation Anywhere</span>
+          <span class="tag" tabindex="0" data-tooltip="Generative Artificial Intelligence technologies utilized to design smart conversational agents, text analysis, and semantic understanding.">GenAI</span>
+          <span class="tag" tabindex="0" data-tooltip="High-level programming language used for data engineering, GenAI model scripting, Hyperion automation, and custom workflow adapters.">Python</span>
+          <span class="tag" tabindex="0" data-tooltip="Task automation and configuration management framework used for ERP checking, SMQ/SM58 queues, and system-level script execution.">PowerShell</span>
+          <span class="tag" tabindex="0" data-tooltip="Standard interface architecture used to integrate bots with SaaS systems like ServiceNow, Salesforce, and enterprise microservices.">REST APIs</span>
+          <span class="tag" tabindex="0" data-tooltip="Microsoft low-code suite (Power Automate, Power Pages, Power Apps) used for citizen development, forms, and business logic.">Power Platform</span>
+          <span class="tag" tabindex="0" data-tooltip="Bosch enterprise AI platform used to orchestrate intelligent workflows, integrate enterprise data sources, and fuel AI agents.">DIA BRAIN</span>
+          <span class="tag" tabindex="0" data-tooltip="Retrieval-Augmented Generation architectures and autonomous AI agents designed to process and query enterprise knowledge bases.">RAG &amp; AI Agents</span>
+          <span class="tag" tabindex="0" data-tooltip="Microsoft cloud workflow tool used to automate background tasks, sync files, and trigger custom alerts.">Power Automate</span>
+          <span class="tag" tabindex="0" data-tooltip="Microsoft low-code platform designed to build secure, external-facing enterprise portals and business web applications.">Power Pages</span>
+          <span class="tag" tabindex="0" data-tooltip="Cloud-based workflow system used to manage incidents, track automation tasks, and orchestrate IT service desks.">ServiceNow</span>
+          <span class="tag" tabindex="0" data-tooltip="Enterprise Resource Planning (ERP) suite automated via GUI, BAPI, and queue mechanisms to eliminate manual entry.">SAP</span>
+          <span class="tag" tabindex="0" data-tooltip="Relational database engine used to design structured tables, queries, and handle background transaction logging.">SQL Server</span>
+          <span class="tag" tabindex="0" data-tooltip="Virtual desktop environment automated using pixel-based, surface-based, and computer-vision-guided bot solutions.">Citrix</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-label">01 / About_Me</span>
+          <h2 class="section-title">Enterprise Automation &amp; GenAI Engineering</h2>
+        </div>
+        <div class="about-card">
+          <div class="about-text">
+            <p>
+              I am an automation professional with 4+ years of experience in Robotic Process Automation (RPA), Intelligent Automation, Power Platform solutions, API integrations, and enterprise GenAI initiatives across leading tech hubs.
+            </p>
+            <p>
+              Currently, I contribute to Bosch's intelligent automation and GenAI ecosystems involving DIA BRAIN, Retrieval-Augmented Generation (RAG), AI agent workflows, and backend system orchestration for key finance, HR, and supply chain applications.
+            </p>
+          </div>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span class="highlight-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Experience
+              </span>
+              <span class="highlight-value">4+ Years in Enterprise Automation</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Current Organization
+              </span>
+              <span class="highlight-value">Bosch Global Software Technologies</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Previous Experience
+              </span>
+              <span class="highlight-value">HCL Technologies (Client: SBD)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-label">02 / Tech_Capabilities</span>
+          <h2 class="section-title">Technical Capabilities &amp; Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-icon-wrapper">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+              </span>
+              RPA &amp; Automation
+            </h3>
+            <div class="skill-list">
+              <span class="skill-pill">Automation Anywhere A360</span>
+              <span class="skill-pill">Intelligent Automation</span>
+              <span class="skill-pill">Attended &amp; Unattended Bots</span>
+              <span class="skill-pill">Queue Management</span>
+              <span class="skill-pill">Exception Handling</span>
+              <span class="skill-pill">Hypercare &amp; Production Support</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-icon-wrapper">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </span>
+              GenAI &amp; AI Workflows
+            </h3>
+            <div class="skill-list">
+              <span class="skill-pill">DIA BRAIN Ecosystem</span>
+              <span class="skill-pill">RAG Systems</span>
+              <span class="skill-pill">AI Agent Workflows</span>
+              <span class="skill-pill">Prompt Engineering</span>
+              <span class="skill-pill">Microsoft Power Automate</span>
+              <span class="skill-pill">Microsoft Power Pages</span>
+              <span class="skill-pill">AI Workflow Orchestration</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-icon-wrapper">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              Programming &amp; Integration
+            </h3>
+            <div class="skill-list">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">PowerShell</span>
+              <span class="skill-pill">SQL &amp; SQL Server</span>
+              <span class="skill-pill">VB Script</span>
+              <span class="skill-pill">REST APIs</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">C++</span>
+              <span class="skill-pill">Git Version Control</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-icon-wrapper">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 22"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              </span>
+              Enterprise Technologies
+            </h3>
+            <div class="skill-list">
+              <span class="skill-pill">ServiceNow</span>
+              <span class="skill-pill">SAP Automation</span>
+              <span class="skill-pill">Oracle Cloud Automation</span>
+              <span class="skill-pill">Citrix Automation</span>
+              <span class="skill-pill">HTML / CSS</span>
+              <span class="skill-pill">MS Excel Advanced</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-icon-wrapper">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </span>
+              Core Competencies
+            </h3>
+            <div class="skill-list">
+              <span class="skill-pill">Robotic Process Automation</span>
+              <span class="skill-pill">Intelligent Automation</span>
+              <span class="skill-pill">GenAI Integration</span>
+              <span class="skill-pill">API Integration</span>
+              <span class="skill-pill">AI Workflow Orchestration</span>
+              <span class="skill-pill">Process Optimization &amp; SDLC</span>
+              <span class="skill-pill">Automation Solution Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-label">03 / Career_Timeline</span>
+          <h2 class="section-title">Professional Journey</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="timeline-role-wrapper">
+                <div class="timeline-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h3 class="timeline-role">Senior Associate – RPA, GenAI &amp; Power Platform Developer</h3>
+              </div>
+              <span class="timeline-date">October 2025 – Present</span>
+            </div>
+            <div class="timeline-company">Bosch Global Software Technologies (BGSW)</div>
+            
+            <button class="timeline-toggle-btn" onclick="toggleTimeline(this, 'boschDetails')">
+              <span>Show Roles &amp; Responsibilities</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+
+            <div class="timeline-details" id="boschDetails">
+              <ul class="timeline-bullets">
+                <li>Working on enterprise-scale intelligent automation and GenAI initiatives for business process transformation.</li>
+                <li>Contributing to Bosch DIA BRAIN ecosystem involving AI agents, RAG-based systems, enterprise AI integrations, and workflow orchestration.</li>
+                <li>Designing and developing automation solutions using Automation Anywhere, Python, PowerShell, REST APIs, Power Automate, and Power Pages.</li>
+                <li>Developing enterprise workflows and form-based solutions using Microsoft Power Platform technologies.</li>
+                <li>Supporting AI-driven workflow automation and enterprise process optimization initiatives.</li>
+                <li>Working on production support, hypercare activities, deployment validation, and automation monitoring.</li>
+                <li>Integrating enterprise systems and backend services through APIs and automation frameworks.</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="timeline-role-wrapper">
+                <div class="timeline-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <h3 class="timeline-role">Software Engineer – RPA Developer</h3>
+              </div>
+              <span class="timeline-date">January 2022 – September 2025</span>
+            </div>
+            <div class="timeline-company">HCL Technologies (Client: Stanley Black &amp; Decker - SBD)</div>
+            
+            <button class="timeline-toggle-btn" onclick="toggleTimeline(this, 'hclDetails')">
+              <span>Show Roles &amp; Responsibilities</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+
+            <div class="timeline-details" id="hclDetails">
+              <ul class="timeline-bullets">
+                <li>Involved in requirement gathering, process analysis, and solution design.</li>
+                <li>Developed and deployed resilient bots using Automation Anywhere A360 platform.</li>
+                <li>Supported production deployments, hypercare, and rapid issue resolution.</li>
+                <li>Worked extensively on ServiceNow ticket handling and backend support automations.</li>
+                <li>Developed highly scalable, reusable automation logic, and modules.</li>
+                <li>Implemented automation solutions for GUI-based, desktop-based, and web-based applications.</li>
+                <li>Managed queue handling, exception recovery, and end-to-end process optimization.</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="timeline-role-wrapper">
+                <div class="timeline-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <h3 class="timeline-role">Customer Service Associate</h3>
+              </div>
+              <span class="timeline-date">October 2020 – December 2021</span>
+            </div>
+            <div class="timeline-company">Amazon India</div>
+            
+            <button class="timeline-toggle-btn" onclick="toggleTimeline(this, 'amazonDetails')">
+              <span>Show Roles &amp; Responsibilities</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+
+            <div class="timeline-details" id="amazonDetails">
+              <ul class="timeline-bullets">
+                <li>Handled customer incidents, escalated operations, and provided support resolution.</li>
+                <li>Resolved complex customer issues effectively with strong communication and analytical skills.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-label">04 / Featured_Work</span>
+          <h2 class="section-title">Selected Automation Solutions</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">Salesforce Provisioning</span>
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Salesforce User Creation Automation Dashboard Mockup" class="project-img">
+              <div class="project-thumb-overlay"></div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Salesforce User Creation Automation</h3>
+              <p class="project-desc">
+                End-to-end user creation and access management using ServiceNow and REST API integrations to eliminate manual entry.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">ServiceNow</span>
+                <span class="project-tag">Salesforce</span>
+                <span class="project-tag">REST APIs</span>
+                <span class="project-tag">A360</span>
+              </div>
+              <button type="button" class="project-link" data-project="salesforce">
+                View Details
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">SAP Enterprise ERP</span>
+              <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80" alt="SAP Automation Enterprise Mockup" class="project-img">
+              <div class="project-thumb-overlay"></div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SAP Automation</h3>
+              <p class="project-desc">
+                Automated SAP enterprise processes handling transactions and operations across SMQ, SM58, and SE16N with dynamic exception handling.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Automation Anywhere</span>
+                <span class="project-tag">SAP ERP</span>
+                <span class="project-tag">SMQ / SM58</span>
+              </div>
+              <button type="button" class="project-link" data-project="sap">
+                View Details
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">Oracle Hyperion</span>
+              <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80" alt="Oracle Hyperion Financial reconciliation mockup" class="project-img">
+              <div class="project-thumb-overlay"></div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Hyperion Automation</h3>
+              <p class="project-desc">
+                Automated Hyperion orchestration workflow for EPM server maintenance, verification, and Oracle database checkups.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Hyperion</span>
+                <span class="project-tag">EPM Server</span>
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Automation Anywhere</span>
+              </div>
+              <button type="button" class="project-link" data-project="hyperion">
+                View Details
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">GenAI Orchestration</span>
+              <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80" alt="Intelligent Automation and GenAI pipelines mockup" class="project-img">
+              <div class="project-thumb-overlay"></div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Enterprise GenAI &amp; AI Workflow Solutions</h3>
+              <p class="project-desc">
+                Intelligent automation workflows and RAG systems contributing to the Bosch DIA BRAIN ecosystem with AI agent workflows.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">DIA BRAIN</span>
+                <span class="project-tag">RAG / AI Agents</span>
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Power Platform</span>
+              </div>
+              <button type="button" class="project-link" data-project="genai">
+                View Details
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="section-label">05 / Credentials</span>
+          <h2 class="section-title">Verified Certifications &amp; Education</h2>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <h3 class="cert-title">Automation Anywhere Certified Advanced RPA Professional (A360)</h3>
+              <p class="cert-issuer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                Automation Anywhere Certification
+              </p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <h3 class="cert-title">MTA: Programming Using Python</h3>
+              <p class="cert-issuer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                Microsoft Technology Associate — Certified 2019
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Card -->
+        <div class="education-section">
+          <div class="education-card">
+            <div class="education-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+            </div>
+            <div class="education-content">
+              <h3>Bachelor of Technology (B.Tech) – Computer Science &amp; Engineering</h3>
+              <p>AKTU – Lucknow | Graduated 2021</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <h3>Let’s Connect</h3>
+            <p>
+              Open to discussing enterprise RPA architecture, intelligent automation, GenAI workflows, and Power Platform solutions. Let's design something incredible together.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:rohitsrivastava020@gmail.com" class="btn btn-primary contact-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              rohitsrivastava020@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/rohitshrivastavaa" target="_blank" rel="noopener" class="btn btn-secondary contact-btn" id="linkedinBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              LinkedIn
+            </a>
+            <a href="https://www.github.com/rohitshrivastavaa" target="_blank" rel="noopener" class="btn btn-secondary contact-btn" id="githubBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Rohit Shrivastava. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-wrapper">
+          <span class="modal-subtitle" id="modalSubtitle">Automation Showcase</span>
+          <h3 class="modal-title" id="modalTitle">Project Details</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <span class="modal-section-title">Built with:</span>
+        <div class="project-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll styling header changes
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Timeline Expand / Collapse Toggle
+    function toggleTimeline(btn, id) {
+      const target = document.getElementById(id);
+      const isExpanded = target.classList.toggle('open');
+      btn.classList.toggle('active');
+      
+      const label = btn.querySelector('span');
+      if (isExpanded) {
+        target.style.maxHeight = target.scrollHeight + "px";
+        label.textContent = 'Hide Roles & Responsibilities';
+      } else {
+        target.style.maxHeight = '0px';
+        label.textContent = 'Show Roles & Responsibilities';
+      }
+    }
+
+    // Elegant slide-in reveal animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -40px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Project modal data
+    const projectData = {
+      salesforce: {
+        title: 'Salesforce User Creation Automation',
+        desc: 'Automated end-to-end Salesforce user provisioning, profile assignment, and validation workflows utilizing ServiceNow and REST API integrations to eliminate administrative overhead.',
+        tags: ['Automation Anywhere', 'ServiceNow', 'Salesforce', 'REST APIs']
+      },
+      sap: {
+        title: 'SAP Automation',
+        desc: 'Designed and implemented automated SAP transaction execution and data processing workflows for SMQ, SM58, and SE16N with robust exception recovery processes.',
+        tags: ['Automation Anywhere', 'SAP ERP', 'PowerShell']
+      },
+      hyperion: {
+        title: 'Hyperion Automation',
+        desc: 'Built automated Oracle Hyperion data extraction and reconciliation workflows combining Automation Anywhere bots with Python scripting for EPM server maintenance and verification.',
+        tags: ['Automation Anywhere', 'Hyperion', 'EPM Server', 'Python']
+      },
+      genai: {
+        title: 'Enterprise GenAI & AI Workflow Solutions',
+        desc: 'Developed intelligent automation workflows integrating Generative AI (DIA BRAIN, RAG systems, AI agents) and Microsoft Power Platform to orchestrate complex enterprise business transformations.',
+        tags: ['DIA BRAIN', 'RAG / AI Agents', 'Python', 'Power Platform']
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTags = document.getElementById('modalTags');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('[data-project]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.getAttribute('data-project');
+        const data = projectData[key];
+        if (!data) return;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+        modalTags.innerHTML = data.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // Escape key to close modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        modal.classList.remove('open');
+      }
+    });
+
+    // Resume download handler (fully synchronized with the user CV)
+    async function downloadResume() {
+      const pdfUrl = 'Rohit Shrivastava_CV.pdf';
+      
+      // If we are in the sandboxed preview environment, trigger the text fallback immediately
+      // because binary local file downloads are blocked by sandbox policies.
+      const isSandbox = window.origin === 'null' || !window.origin;
+      
+      if (!isSandbox) {
+        try {
+          const response = await fetch(pdfUrl);
+          if (response.ok) {
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rohit_Shrivastava_CV.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            return;
+          }
+        } catch (err) {
+          console.warn('PDF fetch failed, trying direct link trigger...');
+        }
+
+        // Try direct link trigger (works standalone on some browsers)
+        try {
+          const link = document.createElement('a');
+          link.href = pdfUrl;
+          link.download = 'Rohit_Shrivastava_CV.pdf';
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          return;
+        } catch (e) {
+          console.warn('Direct link trigger failed.');
+        }
+      }
+
+      // Fallback: Generate high-quality plain text CV (runs inside sandbox or if PDF is missing)
+      const resumeText = [
+        'ROHIT SHRIVASTAVA',
+        'Senior Associate | RPA, GenAI & Power Platform Developer',
+        'rohitsrivastava020@gmail.com | +91-8115624114 | Bangalore, India',
+        'LinkedIn: https://www.linkedin.com/in/rohitshrivastavaa',
+        'GitHub: https://www.github.com/rohitshrivastavaa',
+        '',
+        'PROFESSIONAL SUMMARY',
+        'Senior Associate at Bosch Global Software Technologies (BGSW) with 4+ years of experience in Robotic Process Automation (RPA), Intelligent Automation, Power Platform solutions, API integrations, and enterprise GenAI initiatives.',
+        '',
+        'TECHNICAL SKILLS',
+        '- RPA & Intelligent Automation: Automation Anywhere A360, Attended & Unattended Bots, Queue Management, Exception Handling, Hypercare, Production Support',
+        '- GenAI & Power Platform: DIA BRAIN, RAG, AI Agent Workflows, Prompt Engineering, Microsoft Power Automate, Microsoft Power Pages, AI Workflow Orchestration',
+        '- Programming & Integration: Python, PowerShell, SQL, VB Script, REST APIs, JavaScript, C++',
+        '- Enterprise Technologies: ServiceNow, SAP Automation, Oracle Cloud Automation, Citrix Automation, MS Excel',
+        '',
+        'PROFESSIONAL EXPERIENCE',
+        'Bosch Global Software Technologies (BGSW) | October 2025 – Present',
+        'Senior Associate – RPA, GenAI & Power Platform Developer',
+        '- Working on enterprise-scale intelligent automation and GenAI initiatives for business process transformation.',
+        '- Contributing to Bosch DIA BRAIN ecosystem involving AI agents, RAG-based systems, enterprise AI integrations, and workflow orchestration.',
+        '- Designing and developing automation solutions using Automation Anywhere, Python, PowerShell, REST APIs, Power Automate, and Power Pages.',
+        '- Developing enterprise workflows and form-based solutions using Microsoft Power Platform technologies.',
+        '- Supporting AI-driven workflow automation and enterprise process optimization initiatives.',
+        '- Working on production support, hypercare activities, deployment validation, and automation monitoring.',
+        '- Integrating enterprise systems and backend services through APIs and automation frameworks.',
+        '',
+        'HCL Technologies | January 2022 – September 2025',
+        'Software Engineer – RPA Developer (Client: Stanley Black & Decker - SBD)',
+        '- Involved in requirement gathering, process analysis, and solution design.',
+        '- Developed and deployed resilient bots using Automation Anywhere A360 platform.',
+        '- Supported production deployments, hypercare, and rapid issue resolution.',
+        '- Worked extensively on ServiceNow ticket handling and backend support automations.',
+        '- Developed highly scalable, reusable automation logic and modules.',
+        '- Implemented automation solutions for GUI-based, desktop-based, and web-based applications.',
+        '- Managed queue handling, exception recovery, and end-to-end process optimization.',
+        '',
+        'Amazon India | October 2020 – December 2021',
+        'Customer Service Associate',
+        '- Handled customer incidents, escalated operations, and provided support resolution.',
+        '- Resolved customer issues effectively with strong communication and analytical skills.',
+        '',
+        'EDUCATION',
+        'Bachelor of Technology (B.Tech) – Computer Science & Engineering',
+        'AKTU – Lucknow | 2021',
+        '',
+        'CERTIFICATIONS',
+        '- Automation Anywhere Certified Advanced RPA Professional (A360)',
+        '- MTA: Programming Using Python — Certified 2019'
+      ].join('\n');
+
+      const blob = new Blob([resumeText], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rohit_Shrivastava_CV.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // High performance cyber hexagon background canvas tracking logic
+    const canvas = document.getElementById('cyberCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    let mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.targetX = e.clientX;
+      mouse.targetY = e.clientY;
+    }, { passive: true });
+
+    window.addEventListener('mouseout', () => {
+      mouse.targetX = -1000;
+      mouse.targetY = -1000;
+    });
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initHexagons();
+    });
+
+    const hexRadius = 24;
+    const hexWidth = hexRadius * 1.5;
+    const hexHeight = hexRadius * Math.sqrt(3);
+    let hexagons = [];
+
+    class Hexagon {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.glow = 0;
+      }
+
+      draw() {
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        let targetGlow = 0;
+        if (dist < 180) {
+          targetGlow = (1 - dist / 180);
+        }
+
+        this.glow += (targetGlow - this.glow) * 0.1;
+
+        if (this.glow < 0.01) {
+          ctx.strokeStyle = 'rgba(0, 191, 255, 0.03)';
+          ctx.lineWidth = 1;
+        } else {
+          const alpha = this.glow;
+          ctx.strokeStyle = `rgba(0, 191, 255, ${alpha * 0.22})`; // Fainter, highly legible glow!
+          ctx.lineWidth = 1 + alpha * 0.8;
+          ctx.shadowColor = 'rgba(0, 191, 255, 0.2)';
+          ctx.shadowBlur = alpha * 6; // Softened shadow blur to maintain text contrast
+        }
+
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          const px = this.x + hexRadius * Math.cos(angle);
+          const py = this.y + hexRadius * Math.sin(angle);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+
+        // Draw radiating light beams exactly like the user's reference image
+        if (this.glow > 0.25) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0, 191, 255, ${(this.glow - 0.25) * 0.05})`; // Highly subtle beams for contrast
+          ctx.lineWidth = 0.5;
+          const angle = Math.atan2(this.y - mouse.y, this.x - mouse.x);
+          const startX = this.x + hexRadius * Math.cos(angle);
+          const startY = this.y + hexRadius * Math.sin(angle);
+          const length = (this.glow - 0.25) * 45;
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(startX + length * Math.cos(angle), startY + length * Math.sin(angle));
+          ctx.stroke();
+        }
+      }
+    }
+
+    function initHexagons() {
+      hexagons = [];
+      const cols = Math.ceil(width / hexWidth) + 1;
+      const rows = Math.ceil(height / hexHeight) + 1;
+
+      for (let col = 0; col < cols; col++) {
+        for (let row = 0; row < rows; row++) {
+          const x = col * hexWidth;
+          const y = row * hexHeight + (col % 2 === 0 ? 0 : hexHeight / 2);
+          hexagons.push(new Hexagon(x, y));
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      mouse.x += (mouse.targetX - mouse.x) * 0.12;
+      mouse.y += (mouse.targetY - mouse.y) * 0.12;
+
+      for (let i = 0; i < hexagons.length; i++) {
+        hexagons[i].draw();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    initHexagons();
+    animate();
+
+    // Magnetic Button Interaction for premium tactility
+    const magneticBtns = document.querySelectorAll('.btn-primary, .btn-secondary');
+    magneticBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        btn.style.transition = 'transform 0.08s ease-out';
+        btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
+      });
+      
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // Wire up event listeners
+    document.getElementById('navResumeBtn').addEventListener('click', downloadResume);
+    document.getElementById('heroResumeBtn').addEventListener('click', downloadResume);
+  </script>
+</body>
+</html>
